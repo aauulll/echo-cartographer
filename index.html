@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#02050a">
+  <title>Echo Cartographer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2302050a'/%3E%3Cg fill='none' stroke='%2338f5ff' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='7' opacity='.8'/%3E%3Ccircle cx='16' cy='16' r='12' opacity='.4'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hud">
+    <div class="stat"><span>Pulsa</span><strong id="pulses">0</strong></div>
+    <div class="stat"><span>Waktu</span><strong id="time">0.0</strong></div>
+    <div class="stat"><span>Terbaik</span><strong id="best">--</strong></div>
+    <nav class="maps" id="maps" aria-label="Pilih peta"></nav>
+    <button type="button" class="btn" id="restart" title="Ulangi (R)">Ulang</button>
+  </header>
+
+  <main class="stage" id="stage">
+    <canvas id="view" aria-label="Labirin gelap. Tekan spasi atau klik untuk mengirim pulsa sonar."></canvas>
+    <p class="hint" id="hint" role="status"></p>
+
+    <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden>
+      <h2 id="result-title">Jalan keluar ditemukan</h2>
+      <p id="result-text"></p>
+      <div class="actions">
+        <button type="button" class="btn" id="again">Ulangi</button>
+        <button type="button" class="btn primary" id="next">Peta berikutnya</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="pad" aria-label="Kontrol sentuh">
+    <button type="button" data-dir="up" aria-label="Atas">▲</button>
+    <button type="button" data-dir="left" aria-label="Kiri">◀</button>
+    <button type="button" id="ping" aria-label="Kirim pulsa">◉</button>
+    <button type="button" data-dir="right" aria-label="Kanan">▶</button>
+    <button type="button" data-dir="down" aria-label="Bawah">▼</button>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
